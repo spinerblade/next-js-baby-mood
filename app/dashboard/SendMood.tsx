@@ -35,8 +35,6 @@ export default function SendMood(props: Props) {
     router.refresh();
   }
 
-  if (props.moods.length === 0) return <p>Create a mood preset first</p>;
-
   return (
     <div>
       {props.moods.map((mood) => (

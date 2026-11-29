@@ -2,6 +2,7 @@
 
 import ImageUpload from '@/app/ImageUpload';
 import ErrorMessage from '@/ErrorMessage';
+import type { User } from '@/migrations/00000-createTableUsers';
 import { useActionState } from 'react';
 import { updateUserPicture } from '../profile/actions';
 import CloudinaryImage from '../profile/CloudinaryImage';
@@ -9,10 +10,11 @@ import { updateUserProfile } from './actions';
 import styles from './OnboardingForm.module.scss';
 
 type Props = {
-  firstName: string | null;
-  lastName: string | null;
+  userId: User['id'];
+  firstName: User['firstName'];
+  lastName: User['lastName'];
   birthDate: string | null;
-  profilePictureUrl: string | null;
+  profilePictureUrl: User['profilePictureUrl'];
 };
 
 export default function ProfileForm(props: Props) {
@@ -36,6 +38,7 @@ export default function ProfileForm(props: Props) {
               />
             )}
             <ImageUpload
+              key={props.userId}
               folder="users"
               label="Upload profile picture"
               onUpload={updateUserPicture}

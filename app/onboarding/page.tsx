@@ -42,6 +42,7 @@ export default async function Onboarding() {
         </>
       )}
       <ProfileForm
+        userId={user.id}
         firstName={user.firstName}
         lastName={user.lastName}
         birthDate={user.birthDate?.toISOString().slice(0, 10) ?? null}

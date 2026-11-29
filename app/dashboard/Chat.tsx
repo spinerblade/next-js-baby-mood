@@ -28,12 +28,10 @@ export default function Chat(props: Props) {
     <>
       <h3>Chat</h3>
       {props.messages.length === 0 && (
-        <>
-          <p>No messages predefined yet</p>
-          <Link className="buttonLink" href={`/profile/${props.user.username}`}>
-            create one
-          </Link>
-        </>
+        <p>
+          Chat is empty. Predefine your moods and quick messages in your profile
+          and send your first mood or message to your partner!
+        </p>
       )}
       <ul className={styles.messageList}>
         {props.messages.map((message) => {
@@ -62,19 +60,25 @@ export default function Chat(props: Props) {
           );
         })}
       </ul>
-      {props.moods.length === 0 ? (
+      {props.moods.length === 0 && (
         <>
           <p>No moods predefined yet.</p>
           <Link className="buttonLink" href={`/profile/${props.user.username}`}>
             create one
           </Link>
         </>
-      ) : (
-        <SendMood moods={props.moods} babyId={props.babyId} />
       )}
-      {props.quickMessages.length > 0 && (
-        <SendQuickMessage quickMessages={props.quickMessages} />
+      <SendMood moods={props.moods} babyId={props.babyId} />
+
+      {props.quickMessages.length === 0 && (
+        <>
+          <p>No quick messages predefined yet.</p>
+          <Link className="buttonLink" href={`/profile/${props.user.username}`}>
+            create one
+          </Link>
+        </>
       )}
+      <SendQuickMessage quickMessages={props.quickMessages} />
     </>
   );
 }

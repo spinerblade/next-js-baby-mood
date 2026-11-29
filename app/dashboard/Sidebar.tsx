@@ -26,6 +26,7 @@ export default function Sidebar(props: Props) {
         />
       ) : null}
       <ImageUpload
+        key={props.baby.id}
         folder="babies"
         label="Upload baby picture"
         onUpload={updateBabyPicture.bind(null, props.baby.id)}
