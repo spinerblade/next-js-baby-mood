@@ -107,7 +107,7 @@ export default function MoodItem(props: Props) {
   }
 
   return (
-    <li>
+    <li className={styles.form}>
       <label>
         Mood Description
         <input

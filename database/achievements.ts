@@ -1,5 +1,5 @@
 import type { Achievement } from '@/migrations/00005-createTableAchievements';
-import type { Session } from '@/migrations/00014-createTableSessions';
+import type { Session } from '@/migrations/00012-createTableSessions';
 import { cache } from 'react';
 import { sql } from './connect';
 

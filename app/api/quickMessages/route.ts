@@ -3,7 +3,7 @@ import { getUser } from '@/database/users';
 import {
   type QuickMessage,
   quickMessageSchema,
-} from '@/migrations/00011-createTableQuickMessages';
+} from '@/migrations/00009-createTableQuickMessages';
 import { getCookie } from '@/util/cookies';
 import { getCombinedErrorMessage } from '@/util/validation';
 import { NextResponse } from 'next/server';
@@ -38,7 +38,6 @@ export async function POST(
 
   const quickMessage = await createQuickMessage(
     sessionToken,
-    result.data.quickMessage.quickMessageTypeId,
     result.data.quickMessage.messageContent,
   );
   if (!quickMessage) {

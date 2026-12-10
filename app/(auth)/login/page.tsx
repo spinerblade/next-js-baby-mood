@@ -1,6 +1,7 @@
 import { getValidSession } from '@/database/sessions';
 import { getCookie } from '@/util/cookies';
 import { redirect } from 'next/navigation';
+import styles from '../auth.module.scss';
 import LoginForm from './LoginForm';
 
 export const metadata = {
@@ -18,7 +19,8 @@ export default async function LoginPage(props: PageProps<'/login'>) {
   const searchParams = await props.searchParams;
   return (
     <>
-      <h1 className="p-8 text-4xl font-bold text-center">babyMood</h1>
+      <h1 className={styles.title}>babyMood</h1>
+
       <LoginForm returnTo={searchParams.returnTo} />
     </>
   );

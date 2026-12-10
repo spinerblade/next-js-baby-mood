@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import type { LoginResponseBodyPost } from '../api/login/route';
-import styles from '../authForm.module.scss';
+import styles from '../auth.module.scss';
 
 type Props = {
   returnTo: string | string[] | undefined;
@@ -48,7 +48,8 @@ export default function LoginForm(props: Props) {
         router.refresh();
       }}
     >
-      <div className={styles.container}>
+      <div className={styles.formCard}>
+        <h2>Welcome back!</h2>
         <label>
           Username
           <input
@@ -78,7 +79,7 @@ export default function LoginForm(props: Props) {
 
         <p>
           Don't have an account yet? Sign up{' '}
-          <Link className={styles.signUpLink} href="/signUp">
+          <Link className={styles.switchLink} href="/signUp">
             here!
           </Link>
         </p>

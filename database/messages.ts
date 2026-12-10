@@ -1,9 +1,9 @@
 import type { Baby } from '@/migrations/00004-createTableBabies';
 import type { MoodType } from '@/migrations/00006-createTableMoodTypes';
 import type { Mood } from '@/migrations/00008-createTableMoods';
-import type { QuickMessage } from '@/migrations/00011-createTableQuickMessages';
-import type { MessageConversation } from '@/migrations/00013-createTableMessageConversations';
-import type { Session } from '@/migrations/00014-createTableSessions';
+import type { QuickMessage } from '@/migrations/00009-createTableQuickMessages';
+import type { MessageConversation } from '@/migrations/00011-createTableMessageConversations';
+import type { Session } from '@/migrations/00012-createTableSessions';
 import { cache } from 'react';
 import { sql } from './connect';
 

@@ -3,7 +3,7 @@ import type { Partner } from '@/database/parentConnection';
 import type { User } from '@/migrations/00000-createTableUsers';
 import type { Baby } from '@/migrations/00004-createTableBabies';
 import type { Mood } from '@/migrations/00008-createTableMoods';
-import type { QuickMessage } from '@/migrations/00011-createTableQuickMessages';
+import type { QuickMessage } from '@/migrations/00009-createTableQuickMessages';
 import { getDisplayName } from '@/util/format';
 import Link from 'next/link';
 import styles from './Chat.module.scss';

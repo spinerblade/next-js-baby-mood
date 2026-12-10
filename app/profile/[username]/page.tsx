@@ -1,7 +1,6 @@
 import { getMoods } from '@/database/moods';
 import { getMoodTypes } from '@/database/moodTypes';
 import { getQuickMessages } from '@/database/quickMessages';
-import { getQuickMessageTypes } from '@/database/quickMessageTypes';
 import { getUser } from '@/database/users';
 import { getCookie } from '@/util/cookies';
 import { getDisplayName } from '@/util/format';
@@ -32,7 +31,7 @@ export default async function ProfilePage(
   }
   const moodTypes = await getMoodTypes(sessionToken);
   const moods = await getMoods(sessionToken);
-  const quickMessageTypes = await getQuickMessageTypes(sessionToken);
+
   const quickMessages = await getQuickMessages(sessionToken);
   return (
     <div className={styles.page}>
@@ -58,10 +57,7 @@ export default async function ProfilePage(
       </section>
       <div className={styles.grid}>
         <MoodSetup moodTypes={moodTypes} moods={moods} />
-        <QuickMessageSetup
-          quickMessageTypes={quickMessageTypes}
-          quickMessages={quickMessages}
-        />
+        <QuickMessageSetup quickMessages={quickMessages} />
       </div>
     </div>
   );

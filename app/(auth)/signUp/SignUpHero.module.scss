@@ -1,0 +1,21 @@
+.heroSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  border-radius: 1rem;
+  background-color: var(--color-surface);
+  max-width: 28rem;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.headline {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.subline {
+  opacity: 0.8;
+}

@@ -5,6 +5,7 @@ import { moodsEmojis } from '@/util/moodsEmojis';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import type { CreateMoodResponseBodyPost } from '../api/moods/route';
+import styles from './profile.module.scss';
 
 type Props = {
   moodTypes: MoodType[];
@@ -19,6 +20,7 @@ export default function MoodForm(props: Props) {
   const router = useRouter();
   return (
     <form
+      className={styles.form}
       onSubmit={async (event) => {
         event.preventDefault();
         const response = await fetch('/api/moods', {

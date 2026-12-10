@@ -6,7 +6,7 @@ import { getUser } from '@/database/users';
 import {
   type MessageConversation,
   messageSchema,
-} from '@/migrations/00013-createTableMessageConversations';
+} from '@/migrations/00011-createTableMessageConversations';
 import { getCookie } from '@/util/cookies';
 import { getCombinedErrorMessage } from '@/util/validation';
 import { NextResponse } from 'next/server';

@@ -6,7 +6,7 @@ import {
   type QuickMessage,
   quickMessageIdSchema,
   quickMessageSchema,
-} from '@/migrations/00011-createTableQuickMessages';
+} from '@/migrations/00009-createTableQuickMessages';
 import { getCookie } from '@/util/cookies';
 import { getCombinedErrorMessage } from '@/util/validation';
 import { NextResponse } from 'next/server';
@@ -78,7 +78,6 @@ export async function PUT(
     (await updateQuickMessage(
       sessionToken,
       idResult.data,
-      result.data.quickMessage.quickMessageTypeId,
       result.data.quickMessage.messageContent,
     ));
 

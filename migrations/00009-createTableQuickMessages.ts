@@ -4,7 +4,6 @@ import z from 'zod';
 export type QuickMessage = {
   id: number;
   userId: number;
-  quickMessageTypeId: number;
   messageContent: string;
   createdAt: Date;
   updatedAt: Date;
@@ -12,7 +11,6 @@ export type QuickMessage = {
 
 export const quickMessageSchema = z.object({
   quickMessage: z.object({
-    quickMessageTypeId: z.number().int().positive(),
     messageContent: z
       .string()
       .trim()
@@ -28,7 +26,6 @@ export async function up(sql: Sql) {
     CREATE TABLE quick_messages (
       id integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
       user_id integer NOT NULL REFERENCES users (id) ON DELETE CASCADE,
-      quick_message_type_id integer NOT NULL REFERENCES quick_message_types (id),
       message_content varchar(255) NOT NULL,
       created_at timestamp(0) without time zone NOT NULL DEFAULT now(),
       updated_at timestamp(0) without time zone NOT NULL DEFAULT now()

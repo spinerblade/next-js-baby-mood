@@ -1,3 +1,19 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  button {
+    align-self: flex-start;
+  }
+}
+
 .page {
   display: flex;
   flex-direction: column;

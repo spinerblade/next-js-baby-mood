@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import type { SignUpResponseBodyPost } from '../api/signUp/route';
-import styles from '../authForm.module.scss';
+import styles from '../auth.module.scss';
 
 type Props = {
   returnTo: string | string[] | undefined;
@@ -20,6 +20,7 @@ export function SignUpForm(props: Props) {
   const router = useRouter();
   return (
     <form
+      className={styles.form}
       onSubmit={async (event) => {
         event.preventDefault();
 
@@ -47,7 +48,8 @@ export function SignUpForm(props: Props) {
         router.refresh();
       }}
     >
-      <div className={styles.container}>
+      <div className={styles.formCard}>
+        <h2>Create an Account</h2>
         <label>
           Username
           <input
@@ -91,7 +93,7 @@ export function SignUpForm(props: Props) {
 
         <p>
           Already got an account? Login{' '}
-          <Link className={styles.signUpLink} href="/login">
+          <Link className={styles.switchLink} href="/login">
             here!
           </Link>
         </p>

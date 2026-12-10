@@ -1,6 +1,6 @@
 import { getBabies, getBaby } from '@/database/babies';
 import { babyIdSchema } from '@/migrations/00004-createTableBabies';
-import type { Session } from '@/migrations/00014-createTableSessions';
+import type { Session } from '@/migrations/00012-createTableSessions';
 import { getCookie } from './cookies';
 
 export async function getSelectedBaby(sessionToken: Session['token']) {

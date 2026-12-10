@@ -1,5 +1,5 @@
 import type { MoodType } from '@/migrations/00006-createTableMoodTypes';
-import type { Session } from '@/migrations/00014-createTableSessions';
+import type { Session } from '@/migrations/00012-createTableSessions';
 import { cache } from 'react';
 import { sql } from './connect';
 

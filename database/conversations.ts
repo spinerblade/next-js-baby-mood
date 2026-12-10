@@ -1,4 +1,4 @@
-import type { Conversation } from '@/migrations/00012-createTableConversations';
+import type { Conversation } from '@/migrations/00010-createTableConversations';
 import { sql } from './connect';
 
 export async function createConversationInsecure(

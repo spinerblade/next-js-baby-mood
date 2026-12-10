@@ -1,24 +1,18 @@
-import type { QuickMessage } from '@/migrations/00011-createTableQuickMessages';
-import type { Session } from '@/migrations/00014-createTableSessions';
+import type { QuickMessage } from '@/migrations/00009-createTableQuickMessages';
+import type { Session } from '@/migrations/00012-createTableSessions';
 import { cache } from 'react';
 import { sql } from './connect';
 
 export const createQuickMessage = cache(
   async (
     sessionToken: Session['token'],
-    quickMessageTypeId: QuickMessage['quickMessageTypeId'],
     messageContent: QuickMessage['messageContent'],
   ) => {
     const [quickMessage] = await sql<QuickMessage[]>`
       INSERT INTO
-        quick_messages (
-          user_id,
-          quick_message_type_id,
-          message_content
-        )
+        quick_messages (user_id, message_content)
       SELECT
         sessions.user_id,
-        ${quickMessageTypeId},
         ${messageContent}
       FROM
         sessions
@@ -28,7 +22,6 @@ export const createQuickMessage = cache(
       RETURNING
         id,
         user_id,
-        quick_message_type_id,
         message_content,
         created_at,
         updated_at
@@ -43,7 +36,6 @@ export const getQuickMessages = cache(
       SELECT
         quick_messages.id,
         quick_messages.user_id,
-        quick_messages.quick_message_type_id,
         quick_messages.message_content,
         quick_messages.created_at,
         quick_messages.updated_at
@@ -70,7 +62,6 @@ export const getQuickMessage = cache(
       SELECT
         quick_messages.id,
         quick_messages.user_id,
-        quick_messages.quick_message_type_id,
         quick_messages.message_content,
         quick_messages.created_at,
         quick_messages.updated_at
@@ -92,13 +83,11 @@ export const updateQuickMessage = cache(
   async (
     sessionToken: Session['token'],
     quickMessageId: QuickMessage['id'],
-    quickMessageTypeId: QuickMessage['quickMessageTypeId'],
     messageContent: QuickMessage['messageContent'],
   ) => {
     const [quickMessage] = await sql<QuickMessage[]>`
       UPDATE quick_messages
       SET
-        quick_message_type_id = ${quickMessageTypeId},
         message_content = ${messageContent},
         updated_at = now()
       FROM
@@ -111,7 +100,6 @@ export const updateQuickMessage = cache(
       RETURNING
         quick_messages.id,
         quick_messages.user_id,
-        quick_messages.quick_message_type_id,
         quick_messages.message_content,
         quick_messages.created_at,
         quick_messages.updated_at
@@ -135,7 +123,6 @@ export const deleteQuickMessage = cache(
       RETURNING
         quick_messages.id,
         quick_messages.user_id,
-        quick_messages.quick_message_type_id,
         quick_messages.message_content,
         quick_messages.created_at,
         quick_messages.updated_at

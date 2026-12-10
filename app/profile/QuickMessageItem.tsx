@@ -1,8 +1,7 @@
 'use client';
 
 import ErrorMessage from '@/ErrorMessage';
-import type { QuickMessageType } from '@/migrations/00009-createTableQuickMessageTypes';
-import type { QuickMessage } from '@/migrations/00011-createTableQuickMessages';
+import type { QuickMessage } from '@/migrations/00009-createTableQuickMessages';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import type {
@@ -13,16 +12,13 @@ import styles from './profile.module.scss';
 
 type Props = {
   quickMessage: QuickMessage;
-  quickMessageTypes: QuickMessageType[];
 };
 
 export default function QuickMessageItem(props: Props) {
   const [messageContent, setMessageContent] = useState(
     props.quickMessage.messageContent,
   );
-  const [quickMessageTypeId, setQuickMessageTypeId] = useState(
-    props.quickMessage.quickMessageTypeId,
-  );
+
   const [isEditing, setIsEditing] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const router = useRouter();
@@ -33,7 +29,7 @@ export default function QuickMessageItem(props: Props) {
       {
         method: 'PUT',
         body: JSON.stringify({
-          quickMessage: { messageContent, quickMessageTypeId },
+          quickMessage: { messageContent },
         }),
       },
     );
@@ -65,7 +61,7 @@ export default function QuickMessageItem(props: Props) {
 
   function handleCancel() {
     setMessageContent(props.quickMessage.messageContent);
-    setQuickMessageTypeId(props.quickMessage.quickMessageTypeId);
+
     setErrorMessage('');
     setIsEditing(false);
   }
@@ -76,13 +72,7 @@ export default function QuickMessageItem(props: Props) {
         <span className={styles.itemText}>
           {props.quickMessage.messageContent}
         </span>
-        <span className={styles.itemType}>
-          {
-            props.quickMessageTypes.find(
-              (type) => type.id === props.quickMessage.quickMessageTypeId,
-            )?.name
-          }
-        </span>
+
         <button
           type="button"
           className={styles.smallButton}
@@ -107,7 +97,7 @@ export default function QuickMessageItem(props: Props) {
   }
 
   return (
-    <li>
+    <li className={styles.form}>
       <label>
         Message
         <input
@@ -116,21 +106,6 @@ export default function QuickMessageItem(props: Props) {
           value={messageContent}
           onChange={(event) => setMessageContent(event.currentTarget.value)}
         />
-      </label>
-      <label>
-        Type
-        <select
-          value={quickMessageTypeId}
-          onChange={(event) =>
-            setQuickMessageTypeId(Number(event.currentTarget.value))
-          }
-        >
-          {props.quickMessageTypes.map((type) => (
-            <option key={`quickMessageType-${type.id}`} value={type.id}>
-              {type.name}
-            </option>
-          ))}
-        </select>
       </label>
       <button type="button" onClick={handleSave}>
         Save

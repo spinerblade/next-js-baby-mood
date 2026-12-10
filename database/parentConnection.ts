@@ -1,6 +1,6 @@
 import type { User } from '@/migrations/00000-createTableUsers';
 import type { ParentConnection } from '@/migrations/00003-createTableParentConnections';
-import type { Session } from '@/migrations/00014-createTableSessions';
+import type { Session } from '@/migrations/00012-createTableSessions';
 import { cache } from 'react';
 import { sql } from './connect';
 
